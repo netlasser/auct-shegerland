@@ -1,0 +1,6 @@
+{
+  "name": "Shegerland Foodcraft — Fidel Menu",
+  "description": "A5 portrait editorial menu booklet and Fidel print design system for Shegerland Foodcraft.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
