@@ -31,7 +31,7 @@ function item(
 
 export const SHEGERLAND_MENU_CATALOG: MenuCatalogData = {
   schemaVersion: 1,
-  updatedAt: '2026-12-09',
+  updatedAt: '2026-12-11',
   restaurant: {
     name: 'SHEGERLAND FOODCRAFT',
     descriptor: 'FOOD • COFFEE • REFRESHMENTS',
@@ -101,6 +101,28 @@ export const SHEGERLAND_MENU_CATALOG: MenuCatalogData = {
       imageUrl: '/assets/menu/breakfast.jpg',
       imageAlt: 'Spiced foul breakfast bowl served with warm sliced bread',
       imagePosition: 'object-[50%_48%]',
+      gallery: [
+        {
+          imageUrl: '/assets/menu/breakfast-waffle.jpg',
+          imageAlt: 'Golden waffle topped with sliced banana, fresh strawberries, and mint',
+          imagePosition: 'object-center',
+        },
+        {
+          imageUrl: '/assets/menu/breakfast.jpg',
+          imageAlt: 'Spiced foul breakfast bowl garnished with tomato, onion, and warm bread',
+          imagePosition: 'object-[50%_48%]',
+        },
+        {
+          imageUrl: '/assets/menu/breakfast-shukshuka.jpg',
+          imageAlt: 'Poached eggs simmered in spiced tomato shukshuka sauce with fresh herbs',
+          imagePosition: 'object-center',
+        },
+        {
+          imageUrl: '/assets/menu/breakfast-granola.jpg',
+          imageAlt: 'Granola yogurt bowl layered with sliced banana, fresh berries, and honey',
+          imagePosition: 'object-center',
+        },
+      ],
       items: [
         item('br-1', 'breakfast', 'Sheger Combo Breakfast', 900),
         item('br-2', 'breakfast', 'Combo Breakfast', 800),
@@ -110,7 +132,10 @@ export const SHEGERLAND_MENU_CATALOG: MenuCatalogData = {
         item('br-6', 'breakfast', 'Avocado Toast with Egg', 550),
         item('br-7', 'breakfast', 'Oats with Milk', 950),
         item('br-8', 'breakfast', 'Oats with Water', 750),
-        item('br-9', 'breakfast', 'Waffle / Pancake', 500),
+        item('br-9', 'breakfast', 'Waffle / Pancake', 500, {
+          imageUrl: '/assets/menu/breakfast-waffle.jpg',
+          imageAlt: 'Golden waffle topped with sliced banana, strawberries, and mint',
+        }),
         item('br-10', 'breakfast', 'Fetira', 520),
         item('br-11', 'breakfast', 'French Toast', 600),
         item('br-12', 'breakfast', 'Foul', 400, {
@@ -125,9 +150,15 @@ export const SHEGERLAND_MENU_CATALOG: MenuCatalogData = {
         item('br-15', 'breakfast', 'Special Chechebsa', 600),
         item('br-16', 'breakfast', 'Fata', 350),
         item('br-17', 'breakfast', 'Special Fata', 450),
-        item('br-18', 'breakfast', 'Granola Bowl', 650),
+        item('br-18', 'breakfast', 'Granola Bowl', 650, {
+          imageUrl: '/assets/menu/breakfast-granola.jpg',
+          imageAlt: 'Granola yogurt bowl with banana, berries, and honey',
+        }),
         item('br-19', 'breakfast', 'Scramble Egg', 400),
-        item('br-20', 'breakfast', 'Shukshuka', 550),
+        item('br-20', 'breakfast', 'Shukshuka', 550, {
+          imageUrl: '/assets/menu/breakfast-shukshuka.jpg',
+          imageAlt: 'Poached eggs in spiced tomato shukshuka sauce with herbs',
+        }),
       ],
     },
     {
@@ -138,7 +169,7 @@ export const SHEGERLAND_MENU_CATALOG: MenuCatalogData = {
       shortLabel: 'Salads, Wraps and Snacks',
       theme: 'ivory',
       imageUrl: '/assets/menu/salads-wraps.jpg',
-      imageAlt: 'Fresh garden chicken salad with sweetcorn and crisp greens',
+      imageAlt: 'Grilled chicken salad tossed with greens, croutons, and shredded cheese in a wooden bowl',
       imagePosition: 'object-center',
       secondaryImageUrl: '/assets/menu/snacks-burger.jpg',
       secondaryImageAlt: 'Sesame-bun burger served with golden potato wedges',
@@ -148,8 +179,25 @@ export const SHEGERLAND_MENU_CATALOG: MenuCatalogData = {
           id: 'salads',
           title: 'Salads',
           imageUrl: '/assets/menu/salads-wraps.jpg',
-          imageAlt: 'Fresh garden chicken salad with sweetcorn and crisp greens',
+          imageAlt: 'Grilled chicken salad tossed with greens, croutons, and shredded cheese in a wooden bowl',
           imagePosition: 'object-center',
+          gallery: [
+            {
+              imageUrl: '/assets/menu/salad-poke.jpg',
+              imageAlt: 'Poke bowl salad with diced avocado, sweetcorn, grilled chicken, and cabbage',
+              imagePosition: 'object-center',
+            },
+            {
+              imageUrl: '/assets/menu/salads-wraps.jpg',
+              imageAlt: 'Grilled chicken salad with crisp greens, croutons, and shredded cheese',
+              imagePosition: 'object-center',
+            },
+            {
+              imageUrl: '/assets/menu/salad-fruity.jpg',
+              imageAlt: 'Fruity garden smoothie salad bowl topped with sliced banana, avocado, and mint',
+              imagePosition: 'object-center',
+            },
+          ],
         },
         {
           id: 'wraps',
@@ -166,13 +214,21 @@ export const SHEGERLAND_MENU_CATALOG: MenuCatalogData = {
       items: [
         item('sws-1', 'salads-wraps-snacks', 'Special Salad', 1000, { subcategory: 'Salads' }),
         item('sws-2', 'salads-wraps-snacks', 'Tuna Salad', 700, { subcategory: 'Salads' }),
-        item('sws-3', 'salads-wraps-snacks', 'Fruity Garden Salad', 500, { subcategory: 'Salads' }),
+        item('sws-3', 'salads-wraps-snacks', 'Fruity Garden Salad', 500, {
+          subcategory: 'Salads',
+          imageUrl: '/assets/menu/salad-fruity.jpg',
+          imageAlt: 'Fruity garden bowl with fresh banana, avocado, berries, and mint',
+        }),
         item('sws-4', 'salads-wraps-snacks', 'Chicken Salad', 800, {
           subcategory: 'Salads',
           imageUrl: '/assets/menu/salads-wraps.jpg',
-          imageAlt: 'Grilled chicken salad with fresh greens and sweetcorn',
+          imageAlt: 'Grilled chicken salad with fresh greens, croutons, and shredded cheese',
         }),
-        item('sws-5', 'salads-wraps-snacks', 'Poke Bowl Salad', 920, { subcategory: 'Salads' }),
+        item('sws-5', 'salads-wraps-snacks', 'Poke Bowl Salad', 920, {
+          subcategory: 'Salads',
+          imageUrl: '/assets/menu/salad-poke.jpg',
+          imageAlt: 'Poke bowl salad with avocado, sweetcorn, grilled chicken, and cabbage',
+        }),
 
         item('sws-6', 'salads-wraps-snacks', 'Chicken Wrap', 900, { subcategory: 'Wraps' }),
         item('sws-7', 'salads-wraps-snacks', 'Fish Wrap', 750, { subcategory: 'Wraps' }),
@@ -251,6 +307,23 @@ export const SHEGERLAND_MENU_CATALOG: MenuCatalogData = {
       secondaryImageUrl: '/assets/menu/pizza.jpg',
       secondaryImageAlt: 'Wood-fired pizzas topped with herbs and melted cheese',
       secondaryImagePosition: 'object-[50%_68%]',
+      gallery: [
+        {
+          imageUrl: '/assets/menu/pizza.jpg',
+          imageAlt: 'Stone-baked artisan pizzas garnished with fresh basil and herbs',
+          imagePosition: 'object-[50%_60%]',
+        },
+        {
+          imageUrl: '/assets/menu/lasagna.jpg',
+          imageAlt: 'Oven-baked layered lasagna topped with melted cheese and herb pesto',
+          imagePosition: 'object-center',
+        },
+        {
+          imageUrl: '/assets/menu/pasta.jpg',
+          imageAlt: 'Creamy Chicken Alfredo pasta and penne in rich tomato sauce',
+          imagePosition: 'object-center',
+        },
+      ],
       subcategories: [
         {
           id: 'pasta',
@@ -281,7 +354,11 @@ export const SHEGERLAND_MENU_CATALOG: MenuCatalogData = {
           imageAlt: 'Creamy Chicken Alfredo pasta with toasted bread',
         }),
         item('pp-5', 'pasta-pizza', 'Veggetable', 600, { subcategory: 'Pasta' }),
-        item('pp-6', 'pasta-pizza', 'Lasagna', 1400, { subcategory: 'Pasta' }),
+        item('pp-6', 'pasta-pizza', 'Lasagna', 1400, {
+          subcategory: 'Pasta',
+          imageUrl: '/assets/menu/lasagna.jpg',
+          imageAlt: 'Baked meat lasagna topped with bubbling cheese and pesto',
+        }),
 
         item('pp-7', 'pasta-pizza', 'BBQ Chicken Pizza', 1300, { subcategory: 'Pizza' }),
         item('pp-8', 'pasta-pizza', 'Special Pizza', 1200, {
@@ -350,7 +427,7 @@ export const SHEGERLAND_MENU_CATALOG: MenuCatalogData = {
       shortLabel: 'Extras',
       theme: 'ivory',
       imageUrl: '/assets/menu/extras.jpg',
-      imageAlt: 'Assorted table extras including injera basket, sliced cheese, eggs, bread, tuna, and fries',
+      imageAlt: 'Assorted table extras including injera basket, sliced cheese, fried and boiled eggs, bread, tuna, mayonnaise, fries, and ketchup',
       imagePosition: 'object-center',
       items: [
         item('ext-1', 'extras', 'Tuna', 350),
@@ -487,7 +564,7 @@ export const SHEGERLAND_MENU_CATALOG: MenuCatalogData = {
       shortLabel: 'Desserts',
       theme: 'ivory',
       imageUrl: '/assets/menu/desserts.jpg',
-      imageAlt: 'Assortment of freshly baked cakes, pastries, donut, and cinnamon roll',
+      imageAlt: 'Assortment of freshly baked cakes, pastries, and glazed donut',
       imagePosition: 'object-center',
       items: [
         item('des-1', 'desserts', 'White Forest Cake', 160, {
@@ -501,7 +578,9 @@ export const SHEGERLAND_MENU_CATALOG: MenuCatalogData = {
         item('des-6', 'desserts', 'Banana Cake', 100),
         item('des-7', 'desserts', 'Boxegna', 100),
         item('des-8', 'desserts', 'Donut', 100),
-        item('des-9', 'desserts', 'Cinnamon Roll', 100),
+        item('des-9', 'desserts', 'Fasting Cake', 160, {
+          dietaryTag: 'Fasting',
+        }),
       ],
     },
   ],

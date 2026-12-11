@@ -193,21 +193,43 @@ export const MenuCategorySection: React.FC<MenuCategorySectionProps> = ({
           />
 
           <div className="space-y-12">
-            {/* Group A: Salads & Wraps share a balanced editorial block */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-              {saladsMeta?.imageUrl && saladsMeta?.imageAlt && (
-                <div className="lg:col-span-4">
-                  <EditorialPlate
-                    src={saladsMeta.imageUrl}
-                    alt={saladsMeta.imageAlt}
-                    aspectClass="aspect-[4/3] lg:aspect-[4/5]"
-                    positionClass={saladsMeta.imagePosition}
-                    theme="ivory"
-                  />
+            {/* Group A: 3-bowl Salads gallery paired cleanly beside Salads & Wraps */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+              {saladsMeta?.gallery && saladsMeta.gallery.length > 0 ? (
+                <div className="lg:col-span-6 grid grid-cols-3 gap-2.5 sm:gap-3.5">
+                  {saladsMeta.gallery.map((plate) => (
+                    <EditorialPlate
+                      key={plate.imageUrl}
+                      src={plate.imageUrl}
+                      alt={plate.imageAlt}
+                      aspectClass="aspect-[3/4] lg:aspect-[3/5]"
+                      positionClass={plate.imagePosition}
+                      theme="ivory"
+                    />
+                  ))}
                 </div>
+              ) : (
+                saladsMeta?.imageUrl &&
+                saladsMeta?.imageAlt && (
+                  <div className="lg:col-span-4">
+                    <EditorialPlate
+                      src={saladsMeta.imageUrl}
+                      alt={saladsMeta.imageAlt}
+                      aspectClass="aspect-[4/3] lg:aspect-[4/5]"
+                      positionClass={saladsMeta.imagePosition}
+                      theme="ivory"
+                    />
+                  </div>
+                )
               )}
 
-              <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-start">
+              <div
+                className={`${
+                  saladsMeta?.gallery && saladsMeta.gallery.length > 0
+                    ? 'lg:col-span-6'
+                    : 'lg:col-span-8'
+                } grid grid-cols-1 sm:grid-cols-2 gap-8 items-start`}
+              >
                 <div>
                   <SubcategoryTitleBar
                     title="Salads"
@@ -306,10 +328,8 @@ export const MenuCategorySection: React.FC<MenuCategorySectionProps> = ({
     );
   }
 
-  // IV. Pasta and Pizza — Symmetric 2-column editorial spread (Pasta left | Pizza right) eliminating vertical empty voids
+  // IV. Pasta and Pizza — 3-plate Italian kitchen spread (Pizza | Lasagna | Pasta) above symmetric Pasta & Pizza columns
   if (category.id === 'pasta-pizza') {
-    const pastaMeta = getSub('pasta');
-    const pizzaMeta = getSub('pizza');
     const pastaItems = getItemsBySub('Pasta');
     const pizzaItems = getItemsBySub('Pizza');
 
@@ -328,55 +348,38 @@ export const MenuCategorySection: React.FC<MenuCategorySectionProps> = ({
             theme="ivory"
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
-            {/* Left column: Pasta */}
+          {category.gallery && category.gallery.length > 0 && (
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-4 mb-9">
+              {category.gallery.map((plate) => (
+                <EditorialPlate
+                  key={plate.imageUrl}
+                  src={plate.imageUrl}
+                  alt={plate.imageAlt}
+                  aspectClass="aspect-[3/4] sm:aspect-[4/5]"
+                  positionClass={plate.imagePosition}
+                  theme="ivory"
+                />
+              ))}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 items-start">
             <div>
               <SubcategoryTitleBar
                 title="Pasta"
                 count={pastaItems.length}
                 theme="ivory"
               />
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start mt-5">
-                {pastaMeta?.imageUrl && pastaMeta?.imageAlt && (
-                  <div className="sm:col-span-5">
-                    <EditorialPlate
-                      src={pastaMeta.imageUrl}
-                      alt={pastaMeta.imageAlt}
-                      aspectClass="aspect-[4/5] sm:aspect-[3/5]"
-                      positionClass={pastaMeta.imagePosition}
-                      theme="ivory"
-                    />
-                  </div>
-                )}
-                <div className="sm:col-span-7">
-                  <ItemsGrid items={pastaItems} theme="ivory" columns={1} />
-                </div>
-              </div>
+              <ItemsGrid items={pastaItems} theme="ivory" columns={1} />
             </div>
 
-            {/* Right column: Pizza */}
             <div>
               <SubcategoryTitleBar
                 title="Pizza"
                 count={pizzaItems.length}
                 theme="ivory"
               />
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start mt-5">
-                {pizzaMeta?.imageUrl && pizzaMeta?.imageAlt && (
-                  <div className="sm:col-span-5">
-                    <EditorialPlate
-                      src={pizzaMeta.imageUrl}
-                      alt={pizzaMeta.imageAlt}
-                      aspectClass="aspect-[4/5] sm:aspect-[3/5]"
-                      positionClass={pizzaMeta.imagePosition}
-                      theme="ivory"
-                    />
-                  </div>
-                )}
-                <div className="sm:col-span-7">
-                  <ItemsGrid items={pizzaItems} theme="ivory" columns={1} />
-                </div>
-              </div>
+              <ItemsGrid items={pizzaItems} theme="ivory" columns={1} />
             </div>
           </div>
         </div>
@@ -588,14 +591,14 @@ export const MenuCategorySection: React.FC<MenuCategorySectionProps> = ({
             </div>
           </div>
         ) : category.id === 'extras' ? (
-          /* VI. Extras: Wide native 12:5 plate balanced neatly beside the 8-item ledger */
+          /* VI. Extras: Full uncropped 4:3 table spread balanced neatly beside the 8-item ledger */
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {category.imageUrl && category.imageAlt && (
               <div className="lg:col-span-5">
                 <EditorialPlate
                   src={category.imageUrl}
                   alt={category.imageAlt}
-                  aspectClass="aspect-[16/7] lg:aspect-[12/5]"
+                  aspectClass="aspect-[4/3]"
                   positionClass={category.imagePosition}
                   theme={category.theme}
                 />
@@ -624,20 +627,42 @@ export const MenuCategorySection: React.FC<MenuCategorySectionProps> = ({
             </div>
           </div>
         ) : (
-          /* I. Breakfast: 20 items alongside sticky vertical breakfast plate */
+          /* I. Breakfast: 20 items alongside curated 2x2 Breakfast photography grid */
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {category.imageUrl && category.imageAlt && (
-              <div className="lg:col-span-4 lg:sticky lg:top-28">
-                <EditorialPlate
-                  src={category.imageUrl}
-                  alt={category.imageAlt}
-                  aspectClass="aspect-[4/3] lg:aspect-[4/5]"
-                  positionClass={category.imagePosition}
-                  theme={category.theme}
-                />
+            {category.gallery && category.gallery.length > 0 ? (
+              <div className="lg:col-span-5 lg:sticky lg:top-28 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3">
+                {category.gallery.map((plate) => (
+                  <EditorialPlate
+                    key={plate.imageUrl}
+                    src={plate.imageUrl}
+                    alt={plate.imageAlt}
+                    aspectClass="aspect-[4/5]"
+                    positionClass={plate.imagePosition}
+                    theme={category.theme}
+                  />
+                ))}
               </div>
+            ) : (
+              category.imageUrl &&
+              category.imageAlt && (
+                <div className="lg:col-span-4 lg:sticky lg:top-28">
+                  <EditorialPlate
+                    src={category.imageUrl}
+                    alt={category.imageAlt}
+                    aspectClass="aspect-[4/3] lg:aspect-[4/5]"
+                    positionClass={category.imagePosition}
+                    theme={category.theme}
+                  />
+                </div>
+              )
             )}
-            <div className="lg:col-span-8">
+            <div
+              className={
+                category.gallery && category.gallery.length > 0
+                  ? 'lg:col-span-7'
+                  : 'lg:col-span-8'
+              }
+            >
               <ItemsGrid items={category.items} theme={category.theme} />
             </div>
           </div>

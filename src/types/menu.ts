@@ -24,6 +24,12 @@ export interface MenuItem {
   dietaryTag?: 'Fasting';
 }
 
+export interface MenuPhotoPlate {
+  imageUrl: string;
+  imageAlt: string;
+  imagePosition?: string;
+}
+
 export interface MenuSubcategoryMeta {
   id: string;
   title: string;
@@ -31,6 +37,7 @@ export interface MenuSubcategoryMeta {
   imageUrl?: string;
   imageAlt?: string;
   imagePosition?: string;
+  gallery?: MenuPhotoPlate[];
 }
 
 export interface MenuCategory {
@@ -46,6 +53,7 @@ export interface MenuCategory {
   secondaryImageUrl?: string;
   secondaryImageAlt?: string;
   secondaryImagePosition?: string;
+  gallery?: MenuPhotoPlate[];
   subcategories?: MenuSubcategoryMeta[];
   items: MenuItem[];
 }
