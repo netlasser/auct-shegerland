@@ -64,7 +64,7 @@ const CategoryHeader: React.FC<{
 
   return (
     <div
-      className={`pb-5 mb-7 border-b ${
+      className={`pb-4 sm:pb-5 mb-6 sm:mb-7 border-b ${
         isNavy ? 'border-[#C4A05A]/30' : 'border-[#081B38]/15'
       } flex items-end justify-between gap-4`}
     >
@@ -84,7 +84,7 @@ const CategoryHeader: React.FC<{
         </div>
 
         <h2
-          className={`font-display text-3xl sm:text-[2.5rem] font-semibold tracking-[0.01em] leading-tight ${
+          className={`font-display text-[1.75rem] sm:text-[2.5rem] font-semibold tracking-[0.01em] leading-tight ${
             isNavy ? 'text-[#F5EFE2]' : 'text-[#081B38]'
           }`}
         >
@@ -184,7 +184,7 @@ export const MenuCategorySection: React.FC<MenuCategorySectionProps> = ({
         aria-label={category.title}
         className={`${sectionBg} border-b border-[#081B38]/12`}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-14">
           <CategoryHeader
             romanNumeral={category.romanNumeral}
             title={category.title}
@@ -289,7 +289,7 @@ export const MenuCategorySection: React.FC<MenuCategorySectionProps> = ({
         aria-label={category.title}
         className={`${sectionBg} border-b border-[#C4A05A]/25`}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-14">
           <CategoryHeader
             romanNumeral={category.romanNumeral}
             title={category.title}
@@ -340,7 +340,7 @@ export const MenuCategorySection: React.FC<MenuCategorySectionProps> = ({
         aria-label={category.title}
         className={`${sectionBg} border-b border-[#081B38]/12`}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-14">
           <CategoryHeader
             romanNumeral={category.romanNumeral}
             title={category.title}
@@ -409,7 +409,7 @@ export const MenuCategorySection: React.FC<MenuCategorySectionProps> = ({
       >
         {/* Part 1: Juices & Smoothies (8) alongside Mojitos (4) + Cold Beverages (4) */}
         <div className="bg-[#F5EFE2] text-[#081B38]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-14">
             <CategoryHeader
               romanNumeral={category.romanNumeral}
               title={category.title}
@@ -482,7 +482,7 @@ export const MenuCategorySection: React.FC<MenuCategorySectionProps> = ({
 
         {/* Part 2: Hot Beverages (16) & Soft Drinks (3) on Midnight Navy */}
         <div className="bg-[#081B38] text-[#F5EFE2]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-14 space-y-12">
             {/* Hot Beverages */}
             <div>
               <SubcategoryTitleBar
@@ -524,7 +524,6 @@ export const MenuCategorySection: React.FC<MenuCategorySectionProps> = ({
                       aspectClass="aspect-[4/3]"
                       positionClass={softMeta.imagePosition}
                       theme="navy"
-                      className="max-w-[280px] sm:max-w-none"
                     />
                   </div>
                 )}
@@ -548,7 +547,7 @@ export const MenuCategorySection: React.FC<MenuCategorySectionProps> = ({
         isNavy ? 'border-[#C4A05A]/25' : 'border-[#081B38]/12'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-14">
         <CategoryHeader
           romanNumeral={category.romanNumeral}
           title={category.title}

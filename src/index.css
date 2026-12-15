@@ -13,13 +13,24 @@
 }
 
 @layer base {
+  :root {
+    --sticky-header-height: 92px;
+  }
+
   html {
     font-family: var(--font-sans);
     background-color: #F5EFE2;
     color: #081B38;
+    overflow-x: clip;
+    scroll-padding-top: var(--sticky-header-height);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
   }
 
   h1,
@@ -37,10 +48,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Hide scrollbars cleanly for one-handed horizontal mobile category strip */
+/* Hide scrollbars cleanly while preserving smooth momentum touch swipe on mobile */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -49,7 +61,7 @@
 
 /* Ensure anchor scrolling leaves space beneath compact sticky nav */
 [data-category-section] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(var(--sticky-header-height) + 4px);
 }
 
 @media (prefers-reduced-motion: reduce) {

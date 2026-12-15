@@ -32,11 +32,15 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             />
             <input
               type="search"
+              enterKeyHint="search"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
               value={query}
               onChange={(e) => onChange(e.target.value)}
-              placeholder="Find a dish or drink by name (e.g. Shiro, Pizza, Macchiato)..."
+              placeholder="Find a dish or drink (e.g. Shiro, Pizza, Macchiato)..."
               aria-label="Search menu items by name"
-              className="w-full min-h-[44px] pl-10 pr-11 bg-[#F8F4EC] border border-[#081B38]/20 rounded-sm text-sm text-[#081B38] placeholder:text-[#081B38]/55 focus:outline-none focus:border-[#081B38] focus:ring-1 focus:ring-[#C4A05A]"
+              className="w-full min-h-[44px] pl-10 pr-11 bg-[#F8F4EC] border border-[#081B38]/20 rounded-sm text-base sm:text-sm text-[#081B38] placeholder:text-[#081B38]/55 focus:outline-none focus:border-[#081B38] focus:ring-1 focus:ring-[#C4A05A]"
             />
             {isFiltering && (
               <button

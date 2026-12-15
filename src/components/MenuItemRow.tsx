@@ -28,7 +28,7 @@ export const MenuItemRow: React.FC<MenuItemRowProps> = ({
 
   return (
     <div
-      className={`py-4 border-b ${borderClass} flex items-start justify-between gap-5 ${
+      className={`py-3.5 sm:py-4 border-b ${borderClass} flex items-start justify-between gap-3 sm:gap-5 ${
         !item.isAvailable ? 'opacity-55' : ''
       }`}
     >

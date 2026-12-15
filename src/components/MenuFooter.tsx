@@ -15,7 +15,7 @@ export const MenuFooter: React.FC<MenuFooterProps> = ({
 
   return (
     <footer className="bg-[#081B38] text-[#F5EFE2] border-t border-[#C4A05A]/30">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pb-10 border-b border-[#C4A05A]/20">
           <div className="md:col-span-7 space-y-4">
             <img

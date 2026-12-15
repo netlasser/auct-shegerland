@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { HeroOverview } from './components/HeroOverview';
 import { MenuCategorySection } from './components/MenuCategorySection';
 import { MenuFooter } from './components/MenuFooter';
@@ -13,10 +13,41 @@ export default function App() {
   const [activeCategoryId, setActiveCategoryId] = useState<MenuCategoryId | 'overview'>('overview');
   const [searchQuery, setSearchQuery] = useState('');
   const [isHeaderSearchOpen, setIsHeaderSearchOpen] = useState(false);
+  const [pendingCategoryId, setPendingCategoryId] = useState<MenuCategoryId | null>(null);
+  const [headerHeight, setHeaderHeight] = useState(92);
+  const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     menuRepository.syncCatalogDefaults();
   }, []);
+
+  // Keep CSS scroll-margin-top and scroll-spy synced with exact sticky header height across mobile/desktop
+  useEffect(() => {
+    const headerEl = headerRef.current;
+    if (!headerEl) return;
+
+    const updateHeight = () => {
+      const measured = Math.ceil(headerEl.getBoundingClientRect().height);
+      if (measured > 0) {
+        setHeaderHeight(measured);
+        document.documentElement.style.setProperty(
+          '--sticky-header-height',
+          `${measured}px`
+        );
+      }
+    };
+
+    updateHeight();
+
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', updateHeight);
+      return () => window.removeEventListener('resize', updateHeight);
+    }
+
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(headerEl);
+    return () => observer.disconnect();
+  }, [isHeaderSearchOpen]);
 
   const totalItemsCount = useMemo(
     () => catalog.categories.reduce((sum, cat) => sum + cat.items.length, 0),
@@ -80,7 +111,7 @@ export default function App() {
         }
       },
       {
-        rootMargin: '-105px 0px -65% 0px',
+        rootMargin: `-${headerHeight + 14}px 0px -65% 0px`,
         threshold: 0,
       }
     );
@@ -98,11 +129,27 @@ export default function App() {
       observer.disconnect();
       window.removeEventListener('scroll', handleScrollTop);
     };
-  }, [isSearching]);
+  }, [isSearching, headerHeight]);
+
+  // Execute deferred scroll cleanly once search mode closes and sections are mounted
+  useEffect(() => {
+    if (!pendingCategoryId || isSearching) return;
+
+    const rafId = requestAnimationFrame(() => {
+      const target = document.getElementById(`cat-${pendingCategoryId}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setPendingCategoryId(null);
+    });
+
+    return () => cancelAnimationFrame(rafId);
+  }, [pendingCategoryId, isSearching]);
 
   const scrollToTop = () => {
     setSearchQuery('');
     setIsHeaderSearchOpen(false);
+    setPendingCategoryId(null);
     setActiveCategoryId('overview');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -111,18 +158,13 @@ export default function App() {
     setSearchQuery('');
     setIsHeaderSearchOpen(false);
     setActiveCategoryId(categoryId);
-
-    requestAnimationFrame(() => {
-      const target = document.getElementById(`cat-${categoryId}`);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
+    setPendingCategoryId(categoryId);
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5EFE2] text-[#081B38]">
+    <div className="min-h-dvh flex flex-col overflow-x-clip bg-[#F5EFE2] text-[#081B38]">
       <MenuHeader
+        headerRef={headerRef}
         categories={catalog.categories}
         activeCategoryId={activeCategoryId}
         isSearchOpen={isHeaderSearchOpen}
